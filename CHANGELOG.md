@@ -1,5 +1,16 @@
 # Thay đổi
 
+## 0.3.0 — 2026-11-29
+
+Chạy được trên Gemini (Antigravity). Cùng một repo, cài bằng `agy plugin install https://github.com/tuanntq99/sdlc-kit`.
+
+- Hook nhận cả payload Antigravity (camelCase, `toolCall.args`, `conversationId`) và trả đúng định dạng của nó: `injectSteps` khi mở phiên, `decision: "allow"` ở PreToolUse, `{}` ở PostToolUse. Hành vi trên Claude Code không đổi.
+- Antigravity không đưa lời nhắc giữa phiên của hook tới model, nên ở đó tóm tắt đầu phiên kèm luôn điều cần tránh (sửa code khi spec chưa duyệt, viết plan khi chưa làm bước 3).
+- `rules/AGENTS.md`: quy tắc quy trình cho Antigravity, kèm ghi chú lệnh thành skill, vị trí template, không có Artifact claude.ai.
+- `/sdlc-start`: trên Antigravity không ghi snippet vào dự án.
+- Lint kiểm `rules/AGENTS.md` (tối đa 24.000 byte). 9 test mới cho định dạng Antigravity (tổng 41).
+- Đã chạy thử thật bằng `agy -p`: tóm tắt và lời nhắc đầu phiên tới được Gemini, rules được nạp.
+
 ## 0.2.0 — 2026-11-29
 
 "Xong" phải có bằng chứng trong repo. Lấy ý từ quy trình 100x-engineer-skill, giữ vai trò điều phối vòng đời và hook vẫn chỉ nhắc.

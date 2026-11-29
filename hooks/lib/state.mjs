@@ -117,3 +117,79 @@ export function needsDesignStep(state) {
 export function emit(event, text) {
   process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: event, additionalContext: text } }));
 }
+
+// --- Antigravity (Gemini) -------------------------------------------------
+// `agy plugin install` runs these same scripts, but Antigravity sends camelCase
+// payloads (conversationId, toolCall.args) and expects its own output shapes.
+
+export function isAntigravity(input) {
+  return !!input && typeof input === 'object'
+    && ('conversationId' in input || 'toolCall' in input || 'hookEventName' in input);
+}
+
+// One shape for both hosts: where the agent works, which session, which file.
+export function normalizeInput(input) {
+  if (!input || typeof input !== 'object') return null;
+  if (!isAntigravity(input)) {
+    const ti = input.tool_input || {};
+    return {
+      platform: 'claude', cwd: input.cwd || process.cwd(), sessionId: input.session_id,
+      filePath: ti.file_path || ti.notebook_path,
+    };
+  }
+  const args = (input.toolCall && input.toolCall.args) || {};
+  const filePath = [args.TargetFile, args.Path, args.AbsolutePath, args.FilePath, args.file_path, args.path]
+    .find((v) => typeof v === 'string' && v);
+  const ws = Array.isArray(input.workspacePaths) ? input.workspacePaths[0] : undefined;
+  return { platform: 'antigravity', cwd: input.cwd || ws || process.cwd(), sessionId: input.conversationId, filePath };
+}
+
+// Antigravity cannot show warnings mid-session to the model (a PreToolUse
+// "allow" reason never reaches it, and installed plugins get no PreInvocation
+// hook), so the session-start message states the guards up front.
+export function agyGuards(state) {
+  const f = state && state.feature;
+  if (!f || !f.id) return [];
+  const globs = (state.sourceGlobs || []).join(', ') || 'mã nguồn';
+  if (needsSpecWarning(state)) {
+    return [`Spec của "${f.id}" chưa duyệt: đừng sửa ${globs} cho tới khi spec được duyệt, hoặc ghi lý do đi đường tắt vào feature.fastPath.`];
+  }
+  if (specApproved(state) && needsDesignStep(state)) {
+    return [`Spec đã duyệt nhưng bước 3 (Thiết kế) chưa xong: làm bước 3 (sdlc-whiteboard / sdlc-ui-design, hoặc design = "n/a" kèm lý do) trước khi viết plan.`];
+  }
+  return [];
+}
+
+export function emitAgy(obj) {
+  process.stdout.write(JSON.stringify(obj));
+}
+
+// Antigravity SessionStart / PreInvocation: inject a system message.
+export function agyInject(text) {
+  return text ? { injectSteps: [{ systemMessage: { systemMessage: text } }] } : {};
+}
+
+// Plan files: the feature's declared plan, or Markdown under a plans/ folder in docs/.
+export function isPlanPath(rel, state) {
+  if (!rel) return false;
+  const declared = state && state.feature && state.feature.plan;
+  if (declared && rel === String(declared).replace(/\\/g, '/').replace(/^\.\//, '')) return true;
+  return path.posix.matchesGlob(rel, 'docs/**/plans/**/*.md') || path.posix.matchesGlob(rel, 'docs/plans/*.md');
+}
+
+export function specApproved(state) {
+  const req = state && state.feature && state.feature.steps && state.feature.steps.requirements;
+  return SPEC_OK.has(req) && req !== 'n/a';
+}
+
+export function designReminder(f, where) {
+  const design = (f.steps && f.steps.design) || 'todo';
+  return [
+    `[sdlc-kit] ${where}, nhưng bước 3 (Thiết kế) của tính năng "${f.id || '?'}" vẫn là ${design}.`,
+    'Theo quy trình sdlc-kit, làm bước 3 TRƯỚC khi viết plan (superpowers:writing-plans):',
+    '- kiến trúc / luồng / dữ liệu thay đổi → skill sdlc-kit:sdlc-whiteboard',
+    '- có màn hình hoặc giao diện → skill sdlc-kit:sdlc-ui-design',
+    '- không có cả hai → đặt feature.steps.design = "n/a" trong docs/sdlc/state.json kèm lý do.',
+    'Cập nhật feature.spec và feature.steps.requirements = "approved" nếu chưa. Nói ngắn với người dùng bước tiếp theo rồi làm.',
+  ].join('\n');
+}

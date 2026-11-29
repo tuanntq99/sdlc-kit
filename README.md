@@ -9,11 +9,11 @@
 [![stars](https://img.shields.io/github/stars/tuanntq99/sdlc-kit?style=for-the-badge&logo=github)](https://github.com/tuanntq99/sdlc-kit/stargazers)
 [![last commit](https://img.shields.io/github/last-commit/tuanntq99/sdlc-kit?style=for-the-badge)](https://github.com/tuanntq99/sdlc-kit/commits/main)
 [![license](https://img.shields.io/github/license/tuanntq99/sdlc-kit?style=for-the-badge)](LICENSE)
-![version](https://img.shields.io/badge/version-0.2.0-4a5ae0?style=for-the-badge)
+![version](https://img.shields.io/badge/version-0.3.0-4a5ae0?style=for-the-badge)
 <br>
 ![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-d97757?style=for-the-badge)
 ![steps](https://img.shields.io/badge/SDLC-7_bước-2f9e6b?style=for-the-badge)
-![tests](https://img.shields.io/badge/tests-32_pass-1f7a4f?style=for-the-badge)
+![tests](https://img.shields.io/badge/tests-41_pass-1f7a4f?style=for-the-badge)
 ![node](https://img.shields.io/badge/node-%E2%89%A522-339933?style=for-the-badge&logo=node.js&logoColor=white)
 
 **Một quy trình phát triển phần mềm đủ 7 bước, cài một lần, dùng cho mọi dự án.**
@@ -76,6 +76,10 @@ Brainstorm và code ở Claude Code, whiteboard và design hiện trực quan tr
 - **Khi sửa mã nguồn mà spec chưa duyệt**: nhắc một lần mỗi session cho mỗi tính năng. **Không bao giờ chặn.**
 - Hook viết bằng Node nên chạy được trên Windows, macOS và Linux. Hook lỗi thì im lặng, không làm hỏng session.
 
+### 🤝 Dùng được với Gemini (Antigravity)
+- **Một repo cho cả hai**: `agy plugin install` cài thẳng từ GitHub, hook tự nhận payload của Antigravity và trả đúng định dạng.
+- Quy tắc đi kèm plugin trong `rules/AGENTS.md`, nên dự án không bị ghi thêm file. Xem [khác biệt](#gemini-antigravity).
+
 ## Dành cho ai
 
 - Người làm dự án một mình hoặc nhóm nhỏ, dùng Claude Code hằng ngày.
@@ -121,6 +125,26 @@ claude plugin uninstall sdlc-kit@sdlc-kit   # gỡ plugin
 claude plugin marketplace remove sdlc-kit   # gỡ marketplace
 ```
 </details>
+
+### Gemini (Antigravity)
+
+Cùng một repo cài được vào Antigravity. `agy` tự chuyển plugin: 4 skill giữ nguyên, 3 lệnh thành skill (`sdlc-kit-cmd-sdlc-start`, `-next`, `-status`), hook được map sang sự kiện của Antigravity, và `rules/AGENTS.md` mang quy tắc quy trình.
+
+```sh
+agy plugin install https://github.com/tuanntq99/sdlc-kit
+agy plugin validate ~/.gemini/config/plugins/sdlc-kit   # kỳ vọng: skills 7 · rules 1 · hooks 1
+```
+
+Trên Windows, lần cài đầu có thể báo `Access is denied` khi đổi tên thư mục; chạy lại lệnh là được.
+
+| Phần | Claude Code | Antigravity |
+|---|---|---|
+| Skill, checklist, template, báo cáo | ✅ | ✅ |
+| Lệnh `/sdlc-start`, `/sdlc-next`, `/sdlc-status` | lệnh | skill cùng tên có tiền tố `sdlc-kit-cmd-` |
+| Quy tắc dự án | chèn vào `CLAUDE.md` / `CLAUDE.local.md` | đi kèm plugin (`rules/AGENTS.md`), không ghi gì vào dự án |
+| Tóm tắt trạng thái đầu phiên | ✅ | ✅, kèm điều cần tránh lúc đó |
+| Nhắc giữa phiên (sửa code khi spec chưa duyệt, viết plan khi chưa thiết kế) | ✅ | ❌ chỉ có ở đầu phiên: Antigravity không đưa lời nhắc của hook giữa phiên tới model |
+| Whiteboard, design trên claude.ai | ✅ | ❌ dùng bản local (Mermaid, mockup HTML) |
 
 ## Bắt đầu nhanh
 
@@ -248,6 +272,7 @@ Với `--local`, các file `docs/X.md` ở bảng trên nằm trong `docs/sdlc/X
 | Hook | `SessionStart` | Tóm tắt trạng thái khi mở session |
 | Hook | `PreToolUse` | Cảnh báo một lần khi sửa mã nguồn trước khi spec được duyệt |
 | Hook | `PostToolUse` | Spec vừa duyệt mà chưa thiết kế: nhắc sang whiteboard và design trước khi viết plan |
+| Rules | `rules/AGENTS.md` | Quy tắc quy trình cho Antigravity (Gemini), luôn bật khi plugin bật |
 
 ## Công nghệ
 
@@ -255,14 +280,14 @@ Với `--local`, các file `docs/X.md` ở bảng trên nằm trong `docs/sdlc/X
 |---|---|
 | Định dạng | Claude Code plugin và marketplace riêng |
 | Hook | Node ≥ 22, ESM, không có dependency |
-| Kiểm thử | `node:test` (32 test cho ba hook), script lint cấu trúc plugin |
+| Kiểm thử | `node:test` (41 test cho ba hook, cả định dạng Claude Code lẫn Antigravity), script lint cấu trúc plugin |
 | Nối claude.ai | Artifact (Whiteboard, Design), ArtifactComments |
 | Quy trình nền | [superpowers](https://github.com/obra/superpowers) |
 
 ## Phát triển
 
 ```sh
-npm test                       # 32 test cho ba hook
+npm test                       # 41 test cho ba hook (Claude Code và Antigravity)
 npm run lint                   # kiểm manifest, frontmatter, template, đường dẫn hook
 claude plugin validate .       # kiểm tra chính thức của Claude Code
 ```
@@ -274,7 +299,8 @@ sdlc-kit/
 ├─ commands/              sdlc-start, sdlc-next, sdlc-status
 ├─ hooks/                 hooks.json, session-start.mjs, pre-edit-warn.mjs, post-spec-approved.mjs, lib/
 ├─ templates/             bộ khung tài liệu, REPORT, REVIEW-TRIAGE (tiếng Việt)
-├─ tests/                 hooks.test.mjs, post-spec.test.mjs, lint-plugin.mjs
+├─ rules/                 AGENTS.md cho Antigravity
+├─ tests/                 hooks.test.mjs, post-spec.test.mjs, antigravity.test.mjs, lint-plugin.mjs
 └─ docs/                  spec và plan của chính plugin
 ```
 

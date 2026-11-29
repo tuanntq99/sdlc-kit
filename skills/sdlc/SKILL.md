@@ -119,7 +119,8 @@ shared or company repos where sdlc files must not reach git or claude.ai):
   `docs/sdlc/ROADMAP.md`, and the same for ARCHITECTURE, DESIGN, RELEASE,
   RUNBOOK. Specs and plans written by superpowers go under `docs/sdlc/specs/`
   and `docs/sdlc/plans/`. Read every `docs/X.md` path in this kit that way.
-- The project rules are in `CLAUDE.local.md`, not `CLAUDE.md`.
+- The project rules are in `CLAUDE.local.md`, not `CLAUDE.md` (Antigravity: the
+  rules ship with the plugin in `rules/AGENTS.md`; nothing is written to the project).
 - Never commit kit files and never edit tracked team files to add kit content.
 - `sdlc-whiteboard` and `sdlc-ui-design` use their local fallback. Publish to
   claude.ai only if the user says yes for that artifact; record the yes in

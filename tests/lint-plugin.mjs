@@ -55,5 +55,10 @@ for (const t of ['STATUS.md', 'ROADMAP.md', 'ARCHITECTURE.md', 'DESIGN.md', 'REL
   if (!existsSync(join(root, 'templates', t)) || !statSync(join(root, 'templates', t)).size) problems.push(`templates/${t}: missing or empty`);
 }
 
+// Antigravity loads rules/AGENTS.md from the plugin and truncates rule files over 24,000 bytes.
+const rules = join(root, 'rules', 'AGENTS.md');
+if (!existsSync(rules)) problems.push('rules/AGENTS.md: missing (Antigravity rules)');
+else if (statSync(rules).size > 24000) problems.push('rules/AGENTS.md: over the 24,000-byte Antigravity limit');
+
 if (problems.length) { console.error(problems.map((p) => `✗ ${p}`).join('\n')); process.exit(1); }
 console.log('lint ok');

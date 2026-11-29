@@ -15,7 +15,8 @@ The rest of `$ARGUMENTS` is the project name.
    Propose `sourceGlobs` (e.g. `["src/**", "web/**"]`) and confirm with the user in one question.
    Without `--local`: if the repo has other contributors (`git shortlog -sn` shows
    more than one author) or a company remote, mention `--local` once in that same question.
-3. Copy templates from `${CLAUDE_PLUGIN_ROOT}/templates/` into the project:
+3. Copy templates from `${CLAUDE_PLUGIN_ROOT}/templates/` into the project (in
+   Antigravity: the plugin's `templates/` folder, next to its `skills/` folder):
    - `state.json` → `docs/sdlc/state.json` (fill `sourceGlobs`; `feature` stays `null`;
      `localOnly` = `true` with `--local`, else `false`)
    - `STATUS.md` → `docs/sdlc/STATUS.md`
@@ -35,6 +36,8 @@ The rest of `$ARGUMENTS` is the project name.
    (create the file if missing; skip lines already there; skip this step if the
    folder is not a git repo and say so). Then run `git status --short` and confirm
    none of the new files show up.
+   **Antigravity (Gemini):** skip the snippet; the plugin's `rules/AGENTS.md` already
+   carries these rules. With `--local`, still add `docs/sdlc/` to `.git/info/exclude`.
 5. If the project already has history (existing code, a progress or roadmap file),
    pre-fill `project.*` and the docs from it instead of leaving them blank, and say
    what you inferred so the user can correct it.

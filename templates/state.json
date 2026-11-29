@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "projectName": "{{PROJECT}}",
+  "createdAt": "{{DATE}}",
+  "localOnly": false,
+  "project": {
+    "phase1": "todo",
+    "architecture": "todo",
+    "operate": "todo"
+  },
+  "sourceGlobs": ["src/**"],
+  "feature": null,
+  "artifacts": []
+}

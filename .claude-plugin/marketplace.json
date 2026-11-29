@@ -1,0 +1,21 @@
+{
+  "name": "sdlc-kit",
+  "owner": {
+    "name": "tuanntq99"
+  },
+  "metadata": {
+    "description": "Marketplace riêng chứa plugin sdlc-kit",
+    "version": "0.2.0"
+  },
+  "plugins": [
+    {
+      "name": "sdlc-kit",
+      "source": "./",
+      "description": "Quy trình 7 bước SDLC cho Claude Code, nối brainstorm ở Claude Code với whiteboard và design trên claude.ai.",
+      "version": "0.2.0",
+      "author": { "name": "tuanntq99" },
+      "keywords": ["sdlc", "workflow", "whiteboard", "design"],
+      "category": "workflow"
+    }
+  ]
+}

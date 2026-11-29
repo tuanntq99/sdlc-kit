@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="sdlc-kit: quy trình 7 bước SDLC cho Claude Code">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e2a6b">
+        <animate attributeName="stop-color" values="#1e2a6b;#2b1e6b;#1e2a6b" dur="12s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="1" stop-color="#4a5ae0">
+        <animate attributeName="stop-color" values="#4a5ae0;#3a7be0;#4a5ae0" dur="12s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #fff; }
+      .fade { opacity: 0; animation: f 1.2s ease-out forwards; }
+      .d2 { animation-delay: .3s; } .d3 { animation-delay: .6s; }
+      @keyframes f { to { opacity: 1; } }
+      .step { fill: rgba(255,255,255,.14); stroke: rgba(255,255,255,.45); stroke-width: 1.5; }
+      .n { font-size: 15px; font-weight: 700; text-anchor: middle; }
+      .l { font-size: 12px; text-anchor: middle; fill: rgba(255,255,255,.85); }
+    </style>
+  </defs>
+  <rect width="1280" height="320" fill="url(#bg)"/>
+  <text class="t fade" x="80" y="118" font-size="64" font-weight="800">sdlc-kit</text>
+  <text class="t fade d2" x="80" y="164" font-size="24" opacity=".92">Quy trình 7 bước SDLC cho Claude Code</text>
+  <text class="t fade d2" x="80" y="196" font-size="17" opacity=".75">brainstorm ở Claude Code · whiteboard &amp; design trên claude.ai · checklist triển khai và vận hành</text>
+  <g class="fade d3" transform="translate(80 236)">
+    <g><rect class="step" width="148" height="52" rx="12"/><text class="t n" x="74" y="23">1</text><text class="l" x="74" y="41">Kế hoạch</text></g>
+    <g transform="translate(160 0)"><rect class="step" width="148" height="52" rx="12"/><text class="t n" x="74" y="23">2</text><text class="l" x="74" y="41">Yêu cầu</text></g>
+    <g transform="translate(320 0)"><rect class="step" width="148" height="52" rx="12"/><text class="t n" x="74" y="23">3</text><text class="l" x="74" y="41">Thiết kế</text></g>
+    <g transform="translate(480 0)"><rect class="step" width="148" height="52" rx="12"/><text class="t n" x="74" y="23">4</text><text class="l" x="74" y="41">Phát triển</text></g>
+    <g transform="translate(640 0)"><rect class="step" width="148" height="52" rx="12"/><text class="t n" x="74" y="23">5</text><text class="l" x="74" y="41">Kiểm thử</text></g>
+    <g transform="translate(800 0)"><rect class="step" width="148" height="52" rx="12"/><text class="t n" x="74" y="23">6</text><text class="l" x="74" y="41">Triển khai</text></g>
+    <g transform="translate(960 0)"><rect class="step" width="148" height="52" rx="12"/><text class="t n" x="74" y="23">7</text><text class="l" x="74" y="41">Vận hành</text></g>
+  </g>
+</svg>

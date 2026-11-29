@@ -1,0 +1,11 @@
+{
+  "name": "sdlc-kit",
+  "version": "0.2.0",
+  "license": "MIT",
+  "description": "Quy trình 7 bước SDLC cho Claude Code: kế hoạch, yêu cầu, thiết kế (whiteboard và design trên claude.ai), phát triển, kiểm thử, triển khai, vận hành. Dựa trên superpowers, hook chỉ cảnh báo.",
+  "author": {
+    "name": "tuanntq99"
+  },
+  "repository": "https://github.com/tuanntq99/sdlc-kit",
+  "keywords": ["sdlc", "workflow", "whiteboard", "design", "checklist", "superpowers"]
+}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="600" viewBox="0 0 1280 600" role="img" aria-label="Ví dụ kết quả lệnh /sdlc-next và /sdlc-status của sdlc-kit (nền sáng)">
+  <style>
+    .m { font-family: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, Menlo, monospace; font-size: 19px; white-space: pre; }
+    .f { opacity: 0; animation: in .5s ease-out forwards; }
+    @keyframes in { to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .f { animation: none; opacity: 1; } }
+  </style>
+  <rect width="1280" height="600" fill="#f6f8fa"/>
+  <rect x="32" y="28" width="1216" height="544" rx="14" fill="#ffffff" stroke="#d0d7de"/>
+  <path d="M32 42a14 14 0 0 1 14-14h1188a14 14 0 0 1 14 14v30H32z" fill="#eaeef2"/>
+  <circle cx="60" cy="50" r="7" fill="#ff5f57"/><circle cx="84" cy="50" r="7" fill="#febc2e"/><circle cx="108" cy="50" r="7" fill="#28c840"/>
+  <text x="640" y="56" text-anchor="middle" fill="#59636e" style="font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:15px">Claude Code · my-app</text>
+  <text class="m f" x="64" y="118" style="animation-delay:0.00s"><tspan fill="#4a5ae0" font-weight="700">❯ </tspan><tspan fill="#1f2328" font-weight="700">/sdlc-next</tspan></text>
+  <text class="m f" x="64" y="145" style="animation-delay:0.07s"><tspan fill="#59636e">Dự án: </tspan><tspan fill="#1f2328">my-app</tspan><tspan fill="#59636e"> · Tính năng: </tspan><tspan fill="#8250df">v0.2-login</tspan></text>
+  <text class="m f" x="64" y="172" style="animation-delay:0.14s"><tspan fill="#59636e">Bước hiện tại: </tspan><tspan fill="#1f2328">5. Kiểm thử </tspan><tspan fill="#9a6700">(in-progress)</tspan></text>
+  <text class="m f" x="64" y="199" style="animation-delay:0.21s"><tspan fill="#59636e">Còn thiếu: </tspan><tspan fill="#1f2328">docs/sdlc/evidence/v0.2-login/must-not-break-red.txt</tspan></text>
+  <text class="m f" x="64" y="226" style="animation-delay:0.28s"><tspan fill="#59636e">           </tspan><tspan fill="#1f2328">docs/sdlc/evidence/v0.2-login/review-triage.md</tspan></text>
+  <text class="m f" x="64" y="253" style="animation-delay:0.35s"><tspan fill="#59636e">Việc tiếp theo: </tspan><tspan fill="#1f2328">gài lỗi cho câu "Không được hỏng" → </tspan><tspan fill="#4a5ae0">sdlc-kit:sdlc-checklists (test)</tspan></text>
+  <text class="m f" x="64" y="298.9" style="animation-delay:0.42s"><tspan fill="#4a5ae0" font-weight="700">❯ </tspan><tspan fill="#1f2328" font-weight="700">/sdlc-status</tspan></text>
+  <text class="m f" x="64" y="325.9" style="animation-delay:0.49s"><tspan fill="#1f2328">  2. Yêu cầu      </tspan><tspan fill="#1a7f37">● done</tspan></text>
+  <text class="m f" x="64" y="352.9" style="animation-delay:0.56s"><tspan fill="#1f2328">  3. Thiết kế     </tspan><tspan fill="#6e7781">– n/a</tspan></text>
+  <text class="m f" x="64" y="379.9" style="animation-delay:0.63s"><tspan fill="#1f2328">  4. Phát triển   </tspan><tspan fill="#1a7f37">● done</tspan></text>
+  <text class="m f" x="64" y="406.9" style="animation-delay:0.70s"><tspan fill="#1f2328">  5. Kiểm thử     </tspan><tspan fill="#9a6700">● in-progress</tspan></text>
+  <text class="m f" x="64" y="433.9" style="animation-delay:0.77s"><tspan fill="#1f2328">  6. Triển khai   </tspan><tspan fill="#8c959f">○ todo</tspan></text>
+  <text class="m f" x="64" y="466.9" style="animation-delay:0.84s"><tspan fill="#59636e">Bằng chứng: </tspan><tspan fill="#1f2328">lát rủi ro </tspan><tspan fill="#1a7f37">giữ hướng</tspan><tspan fill="#1f2328"> · gài lỗi </tspan><tspan fill="#8c959f">—</tspan><tspan fill="#1f2328"> · triage </tspan><tspan fill="#8250df">3 nhận · 1 bác · 1 hoãn</tspan><tspan fill="#1f2328"> · báo cáo </tspan><tspan fill="#8c959f">—</tspan></text>
+</svg>

@@ -1,0 +1,13 @@
+{
+  "name": "sdlc-kit",
+  "version": "0.2.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "Claude Code plugin: 7-step SDLC workflow",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test tests/",
+    "lint": "node tests/lint-plugin.mjs"
+  }
+}

@@ -96,8 +96,9 @@ These make "done" rest on evidence in the repo, not on a sentence in chat.
   RELEASE.md entry. The verdict is the user's to accept, not yours to soften.
 
 Brainstorming in steps 1–2 stays in Claude Code. When a brainstorm reaches a
-diagram or a screen, use the whiteboard / ui-design skills (claude.ai
-artifacts) instead of an ASCII sketch, if the Artifact tool is available.
+diagram or a screen, use `sdlc-whiteboard` for diagrams and prefer **Penpot MCP**
+(`sdlc-ui-design`, using claude.ai Design artifacts only as fallback) instead
+of an ASCII sketch.
 
 ## 4. Update state (you, not hooks)
 
@@ -121,9 +122,10 @@ shared or company repos where sdlc files must not reach git or claude.ai):
   and `docs/sdlc/plans/`. Read every `docs/X.md` path in this kit that way.
 - The project rules are in `CLAUDE.local.md`, not `CLAUDE.md`.
 - Never commit kit files and never edit tracked team files to add kit content.
-- `sdlc-whiteboard` and `sdlc-ui-design` use their local fallback. Publish to
-  claude.ai only if the user says yes for that artifact; record the yes in
-  `artifacts[]` (`"allowedBy": "user"`).
+- `sdlc-whiteboard` uses its local fallback; `sdlc-ui-design` may use
+  self-hosted offline Penpot (`http://localhost:9001`, since design data stays
+  local) or its local fallback. Publish to claude.ai only if the user says yes
+  for that artifact; record the yes in `artifacts[]` (`"allowedBy": "user"`).
 
 ## 6. Dependency check
 
